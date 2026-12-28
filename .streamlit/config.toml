@@ -1,17 +1,14 @@
-# A printed programme. Each page is a flat field of one soft colour (set in app.py),
-# all printed with the same deep green ink. Tomato means money wasted.
+# Palette: warm paper, near-black ink, one teal accent (#0B6B62).
+# Amber (#9A4D08) has a single job elsewhere: money wasted.
 [theme]
 base = "light"
-primaryColor = "#163A2B"
-backgroundColor = "#FFFBF6"
-secondaryBackgroundColor = "#FFFBF6"
-textColor = "#163A2B"
-borderColor = "#163A2B"
-linkColor = "#163A2B"
-font = "Karla:https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700;800&display=swap"
-headingFont = "'Young Serif':https://fonts.googleapis.com/css2?family=Young+Serif&display=swap"
-baseFontSize = 17
-baseRadius = "full"
+primaryColor = "#0B6B62"
+backgroundColor = "#FAF8F4"
+secondaryBackgroundColor = "#F1EDE5"
+textColor = "#1B1A17"
+font = "sans-serif"
+headingFont = "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
+baseRadius = "medium"
 
 [browser]
 gatherUsageStats = false

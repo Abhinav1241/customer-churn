@@ -56,20 +56,20 @@ returned deduplicated rows in no fixed order. LightGBM is sensitive to row order
 rows and using one thread fixed it. LightGBM's figures moved slightly; the chosen model's ranking
 metrics and the profit figures did not.
 
-## Visual design
+## Website redesign
 
-Two earlier redesigns were replaced at the owner's request. The data and model are unchanged.
-References looked at before this one: The Pudding's visual essays, and the Httpster, Siteinspire
-and Minimal Gallery collections.
+Made after reading a website creation handbook supplied by the owner.
 
 | Choice | Reason |
 |---|---|
-| A printed programme: one centred column, mastheads, dotted-leader lists | Reads like something laid out by a person, not a dashboard |
-| One flat colour field per page, one deep green ink on all of them | Each page feels like its own spread; text stays readable |
-| Young Serif for headings, Karla for text | Warm and characterful, and not the usual defaults |
-| 200 circles sized by spend | Shows at a glance why the riskiest customers are not worth a letter |
-| Tomato ring against solid green | Money wasted differs in shape as well as colour |
-| No "How it was made" page | Removed at the owner's request |
+| One centrepiece: every customer as a dot | One idea and one main visual event. It shows why the rules differ, which bars cannot |
+| Canvas and about 250 lines of HTML, CSS and JavaScript, no 3D library | The simplest technique that works |
+| Two steps: pick a rule, then reveal | The visitor controls the pace, and the discovery means something |
+| Solid dot and ring, not only two colours | Colour is never the only signal |
+| Nothing moves by itself; motion is off with reduced motion | No pause control needed, and no motion sickness |
+| Arrow keys, labels on the dots, a table under every chart | A canvas is invisible to screen readers |
+| No "How it was made" page | Tried, then removed at the owner's request |
+| No "my role" section | Only the owner can say what their role was |
 
 ## Differences from the brief
 

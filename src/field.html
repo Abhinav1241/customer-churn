@@ -99,7 +99,7 @@ let rule = null, revealed = false, chosen = new Map(), previous = new Map(), t =
     started = 0, cursor = -1, pts = [], W = 0, H = 0;
 
 // ---- layout: x = churn risk, y = value on a log scale ----
-const pad = { l: 46, r: 14, t: 16, b: 42 };
+const pad = { l: 62, r: 14, t: 16, b: 42 };
 const yMin = Math.log10(5), yMax = Math.log10(D.cap * 1.15);
 const xMax = Math.ceil(Math.max(...D.p) * 10) / 10;
 const X = p => pad.l + p / xMax * (W - pad.l - pad.r);

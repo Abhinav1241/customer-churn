@@ -1,0 +1,898 @@
+{
+  "cleaning": {
+    "rows_raw": 1067371,
+    "rows_per_sheet": {
+      "Year 2010-2011": 541910,
+      "Year 2009-2010": 525461
+    },
+    "first_date": "2009-12-01 07:45:00",
+    "last_date": "2011-12-09 12:50:00",
+    "duplicate_rows_within_a_sheet": 12133,
+    "duplicate_rows_across_sheets": 22202,
+    "rows_after_removing_duplicates": 1033036,
+    "rows_without_customer_id": 235151,
+    "sales_revenue_before_dropping_anonymous": 20476260.45,
+    "sales_revenue_anonymous": 3101456.18,
+    "share_of_sales_revenue_anonymous": 0.1515,
+    "rows_with_customer_id": 797885,
+    "rows_cancellation_invoices": 18390,
+    "rows_cancellations_kept_for_features": 17586,
+    "rows_after_removing_cancellations": 779495,
+    "rows_after_positive_quantity_and_price": 779425,
+    "rows_purchases": 776577,
+    "customers_with_a_purchase": 5852,
+    "excluded_stock_codes": [
+      {
+        "stock_code": "POST",
+        "description": "POSTAGE",
+        "n_rows": 1803
+      },
+      {
+        "stock_code": "M",
+        "description": "Manual",
+        "n_rows": 681
+      },
+      {
+        "stock_code": "C2",
+        "description": "CARRIAGE",
+        "n_rows": 248
+      },
+      {
+        "stock_code": "ADJUST",
+        "description": "Adjustment by john on 26/01/2010 16",
+        "n_rows": 32
+      },
+      {
+        "stock_code": "BANK CHARGES",
+        "description": "Bank Charges",
+        "n_rows": 31
+      },
+      {
+        "stock_code": "PADS",
+        "description": "PADS TO MATCH ALL CUSHIONS",
+        "n_rows": 17
+      },
+      {
+        "stock_code": "DOT",
+        "description": "DOTCOM POSTAGE",
+        "n_rows": 16
+      },
+      {
+        "stock_code": "TEST001",
+        "description": "This is a test product.",
+        "n_rows": 9
+      },
+      {
+        "stock_code": "D",
+        "description": "Discount",
+        "n_rows": 5
+      },
+      {
+        "stock_code": "ADJUST2",
+        "description": "Adjustment by Peter on Jun 25 2010",
+        "n_rows": 3
+      },
+      {
+        "stock_code": "SP1002",
+        "description": "KID'S CHALKBOARD/EASEL",
+        "n_rows": 2
+      },
+      {
+        "stock_code": "TEST002",
+        "description": "This is a test product.",
+        "n_rows": 1
+      }
+    ]
+  },
+  "cutoffs": [
+    {
+      "cutoff": "2010-06-17",
+      "split": "train",
+      "customers": 2631,
+      "churned": 1330,
+      "churn_rate": 0.5055
+    },
+    {
+      "cutoff": "2010-09-15",
+      "split": "train",
+      "customers": 2813,
+      "churned": 1086,
+      "churn_rate": 0.3861
+    },
+    {
+      "cutoff": "2010-12-14",
+      "split": "train",
+      "customers": 3461,
+      "churned": 2252,
+      "churn_rate": 0.6507
+    },
+    {
+      "cutoff": "2011-03-14",
+      "split": "train",
+      "customers": 3334,
+      "churned": 1907,
+      "churn_rate": 0.572
+    },
+    {
+      "cutoff": "2011-06-12",
+      "split": "validation",
+      "customers": 2630,
+      "churned": 1322,
+      "churn_rate": 0.5027
+    },
+    {
+      "cutoff": "2011-09-10",
+      "split": "test",
+      "customers": 2783,
+      "churned": 1064,
+      "churn_rate": 0.3823
+    }
+  ],
+  "purchase_gaps": {
+    "number_of_gaps": 21697,
+    "median_days": 31.0,
+    "percentile_75_days": 68.0,
+    "percentile_90_days": 135.0,
+    "share_within_60_days": 0.7179,
+    "share_within_90_days": 0.8186,
+    "share_within_120_days": 0.8792
+  },
+  "validation": {
+    "customers": 2630,
+    "churn_rate": 0.5026615969581749,
+    "models": {
+      "simple_rule": {
+        "roc_auc": 0.6538212420251033,
+        "pr_auc": 0.6322874330114173,
+        "brier": null,
+        "precision_at_200": 0.705,
+        "recall_at_200": 0.10665658093797277,
+        "lift_at_200": 1.4025340393343417
+      },
+      "logistic_regression": {
+        "roc_auc": 0.755240068101801,
+        "pr_auc": 0.7170393508428801,
+        "brier": 0.20163725318367545,
+        "precision_at_200": 0.805,
+        "recall_at_200": 0.12178517397881997,
+        "lift_at_200": 1.6014750378214826
+      },
+      "lightgbm": {
+        "roc_auc": 0.7601823064858638,
+        "pr_auc": 0.7161933050217528,
+        "brier": 0.19947252497002707,
+        "precision_at_200": 0.775,
+        "recall_at_200": 0.1172465960665658,
+        "lift_at_200": 1.5417927382753405
+      }
+    },
+    "lightgbm_minus_logistic_roc_auc": 0.004942238384062825,
+    "chosen_model": "logistic_regression",
+    "simplicity_margin": 0.01,
+    "lightgbm_search": [
+      {
+        "num_leaves": 7,
+        "min_child_samples": 50,
+        "learning_rate": 0.03,
+        "trees": 243,
+        "validation_roc_auc": 0.7597
+      },
+      {
+        "num_leaves": 7,
+        "min_child_samples": 200,
+        "learning_rate": 0.03,
+        "trees": 241,
+        "validation_roc_auc": 0.7592
+      },
+      {
+        "num_leaves": 15,
+        "min_child_samples": 50,
+        "learning_rate": 0.03,
+        "trees": 208,
+        "validation_roc_auc": 0.7574
+      },
+      {
+        "num_leaves": 15,
+        "min_child_samples": 200,
+        "learning_rate": 0.03,
+        "trees": 158,
+        "validation_roc_auc": 0.7575
+      },
+      {
+        "num_leaves": 31,
+        "min_child_samples": 100,
+        "learning_rate": 0.03,
+        "trees": 157,
+        "validation_roc_auc": 0.7546
+      },
+      {
+        "num_leaves": 31,
+        "min_child_samples": 300,
+        "learning_rate": 0.03,
+        "trees": 133,
+        "validation_roc_auc": 0.7518
+      },
+      {
+        "num_leaves": 7,
+        "min_child_samples": 100,
+        "learning_rate": 0.01,
+        "trees": 688,
+        "validation_roc_auc": 0.7602
+      },
+      {
+        "num_leaves": 15,
+        "min_child_samples": 100,
+        "learning_rate": 0.01,
+        "trees": 513,
+        "validation_roc_auc": 0.7583
+      },
+      {
+        "num_leaves": 15,
+        "min_child_samples": 100,
+        "learning_rate": 0.05,
+        "trees": 122,
+        "validation_roc_auc": 0.7579
+      },
+      {
+        "num_leaves": 31,
+        "min_child_samples": 200,
+        "learning_rate": 0.01,
+        "trees": 379,
+        "validation_roc_auc": 0.7509
+      }
+    ],
+    "calibration": {
+      "mean_predicted": 0.5475738721534609,
+      "actual_churn_rate": 0.5026615969581749,
+      "brier_raw": 0.20163725318367545,
+      "brier_cross_validated_calibrated": 0.19931689265266175,
+      "calibrator_used": true
+    },
+    "training_rows": 12239,
+    "training_customers": 4482,
+    "value_cap_pounds": 6465.72,
+    "logistic_coefficients": {
+      "recency_days": -0.0068,
+      "n_orders": -0.5419,
+      "total_spend": -0.2456,
+      "avg_order_value": 0.0377,
+      "units": -0.0358,
+      "n_products": -0.0573,
+      "avg_gap_days": 0.0951,
+      "std_gap_days": 0.0382,
+      "lateness_ratio": 0.1832,
+      "spend_last_90": -0.1253,
+      "orders_last_90": -0.1638,
+      "n_cancellations": -0.1264,
+      "cancelled_share": 0.0406,
+      "is_single_order": 0.0107,
+      "spend_change": 0.1694,
+      "orders_change": 0.0058,
+      "is_uk": 0.0247
+    }
+  },
+  "test": {
+    "customers": 2783,
+    "churned": 1064,
+    "churn_rate": 0.3823212360761768,
+    "label_window_days": 90,
+    "models": {
+      "simple_rule": {
+        "roc_auc": 0.6559614568707982,
+        "pr_auc": 0.5275666807002851,
+        "brier": null,
+        "precision_at_200": 0.605,
+        "recall_at_200": 0.1137218045112782,
+        "lift_at_200": 1.582438909774436
+      },
+      "logistic_regression": {
+        "roc_auc": 0.730428820742957,
+        "pr_auc": 0.5816713716316145,
+        "brier": 0.2137131756157661,
+        "precision_at_200": 0.69,
+        "recall_at_200": 0.12969924812030076,
+        "lift_at_200": 1.8047650375939848
+      },
+      "lightgbm": {
+        "roc_auc": 0.7301245587791468,
+        "pr_auc": 0.5827125103213251,
+        "brier": 0.2238848024102198,
+        "precision_at_200": 0.655,
+        "recall_at_200": 0.1231203007518797,
+        "lift_at_200": 1.713218984962406
+      }
+    },
+    "intervals_95": {
+      "simple_rule": {
+        "roc_auc": [
+          0.6358262408632918,
+          0.6770488468410079
+        ],
+        "pr_auc": [
+          0.4995763890689933,
+          0.5623620057087061
+        ],
+        "precision_at_200": [
+          0.539875,
+          0.670125
+        ],
+        "recall_at_200": [
+          0.10115474115946957,
+          0.12621447404389655
+        ],
+        "lift_at_200": [
+          1.4075682232340192,
+          1.7562744063208204
+        ]
+      },
+      "logistic_regression": {
+        "roc_auc": [
+          0.7111306263993271,
+          0.7486671672806665
+        ],
+        "pr_auc": [
+          0.5514207960192131,
+          0.6145336680517636
+        ],
+        "brier": [
+          0.20671479012356742,
+          0.22062664774024518
+        ],
+        "precision_at_200": [
+          0.62,
+          0.755
+        ],
+        "recall_at_200": [
+          0.11715523671194158,
+          0.14120388984272558
+        ],
+        "lift_at_200": [
+          1.6302151188466674,
+          1.9648521271615265
+        ]
+      },
+      "lightgbm": {
+        "roc_auc": [
+          0.7107776071625742,
+          0.7475526613162029
+        ],
+        "pr_auc": [
+          0.5519110079602609,
+          0.615067903176985
+        ],
+        "brier": [
+          0.21676381493995583,
+          0.2309605568838603
+        ],
+        "precision_at_200": [
+          0.595,
+          0.725
+        ],
+        "recall_at_200": [
+          0.11225022656943782,
+          0.13623674506397285
+        ],
+        "lift_at_200": [
+          1.5619619027137275,
+          1.8957343075651818
+        ]
+      },
+      "chosen_minus_rule_roc_auc": [
+        0.05484425421981504,
+        0.09320293979784092
+      ]
+    },
+    "mean_predicted_probability": 0.49205354170300386,
+    "calibration": {
+      "validation": [
+        {
+          "predicted": 0.0690994621143766,
+          "actual": 0.057034220532319393,
+          "customers": 263
+        },
+        {
+          "predicted": 0.20642465257204642,
+          "actual": 0.22433460076045628,
+          "customers": 263
+        },
+        {
+          "predicted": 0.3247182054761992,
+          "actual": 0.33460076045627374,
+          "customers": 263
+        },
+        {
+          "predicted": 0.43024044728730587,
+          "actual": 0.43346007604562736,
+          "customers": 263
+        },
+        {
+          "predicted": 0.5296840708468709,
+          "actual": 0.5361216730038023,
+          "customers": 263
+        },
+        {
+          "predicted": 0.6244804101304559,
+          "actual": 0.6007604562737643,
+          "customers": 263
+        },
+        {
+          "predicted": 0.6665041661419061,
+          "actual": 0.6121673003802282,
+          "customers": 263
+        },
+        {
+          "predicted": 0.6923314513672371,
+          "actual": 0.688212927756654,
+          "customers": 263
+        },
+        {
+          "predicted": 0.7198185396146166,
+          "actual": 0.7452471482889734,
+          "customers": 263
+        },
+        {
+          "predicted": 0.7623874519309666,
+          "actual": 0.7946768060836502,
+          "customers": 263
+        }
+      ],
+      "test": [
+        {
+          "predicted": 0.060834184250290024,
+          "actual": 0.03942652329749104,
+          "customers": 279
+        },
+        {
+          "predicted": 0.1870782183129641,
+          "actual": 0.13261648745519714,
+          "customers": 279
+        },
+        {
+          "predicted": 0.3075078921307452,
+          "actual": 0.22939068100358423,
+          "customers": 279
+        },
+        {
+          "predicted": 0.42195949407028455,
+          "actual": 0.35251798561151076,
+          "customers": 278
+        },
+        {
+          "predicted": 0.5103266274527928,
+          "actual": 0.34532374100719426,
+          "customers": 278
+        },
+        {
+          "predicted": 0.6060914974089906,
+          "actual": 0.45323741007194246,
+          "customers": 278
+        },
+        {
+          "predicted": 0.6581147501551201,
+          "actual": 0.5,
+          "customers": 278
+        },
+        {
+          "predicted": 0.6905097674137676,
+          "actual": 0.5575539568345323,
+          "customers": 278
+        },
+        {
+          "predicted": 0.7188557335092163,
+          "actual": 0.5611510791366906,
+          "customers": 278
+        },
+        {
+          "predicted": 0.7625692679028998,
+          "actual": 0.6546762589928058,
+          "customers": 278
+        }
+      ]
+    }
+  },
+  "business": {
+    "assumptions": {
+      "budget": 200,
+      "contact_cost_pounds": 10.0,
+      "save_rate": 0.2,
+      "margin": 0.25,
+      "note": "Assumptions, not facts from the data."
+    },
+    "simulated_profit": {
+      "random": -955.244799375,
+      "longest_since_purchase": -1022.7489999999998,
+      "highest_spend": 580.3350000000002,
+      "highest_risk": -1662.3690000000001,
+      "expected_profit": 1956.8805000000002
+    },
+    "simulated_profit_intervals_95": {
+      "random": [
+        -1064.1142575458139,
+        -832.3894753862738
+      ],
+      "longest_since_purchase": [
+        -1210.5985625,
+        -814.3003625000001
+      ],
+      "highest_spend": [
+        -629.2517624999997,
+        1970.6454749999996
+      ],
+      "highest_risk": [
+        -1712.3921437499998,
+        -1605.69329375
+      ],
+      "expected_profit": [
+        852.7184437500002,
+        3299.5824437500005
+      ]
+    },
+    "best_method": "expected_profit",
+    "best_method_excluding_expected_profit": "highest_spend",
+    "expected_profit_minus_best_other": 1376.5455000000002,
+    "expected_profit_minus_best_other_interval_95": [
+      535.4456062500001,
+      2169.4728124999997
+    ],
+    "selection": {
+      "longest_since_purchase": {
+        "churners_contacted": 121,
+        "average_value_pounds": 172.87265
+      },
+      "highest_spend": {
+        "churners_contacted": 20,
+        "average_value_pounds": 3009.1122499999997
+      },
+      "highest_risk": {
+        "churners_contacted": 138,
+        "average_value_pounds": 51.345325
+      },
+      "expected_profit": {
+        "churners_contacted": 70,
+        "average_value_pounds": 1327.9702000000002
+      }
+    },
+    "top_200_cancelled_over_half_of_spend": 1,
+    "model_predicted_profit_top_200": 2596.516057446357,
+    "customers_with_positive_expected_profit": 425,
+    "best_stopping_point": {
+      "longest_since_purchase": {
+        "customers": 1,
+        "profit": -6.8325
+      },
+      "highest_spend": {
+        "customers": 41,
+        "profit": 726.4580000000001
+      },
+      "highest_risk": {
+        "customers": 1,
+        "profit": -10.0
+      },
+      "expected_profit": {
+        "customers": 164,
+        "profit": 2054.3132499999997
+      }
+    },
+    "sensitivity": [
+      {
+        "save_rate": 0.05,
+        "contact_cost": 2.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -138.5563645346748,
+          "longest_since_purchase": -155.68724999999998,
+          "highest_spend": 245.08375,
+          "highest_risk": -315.59225,
+          "expected_profit": 589.220125
+        }
+      },
+      {
+        "save_rate": 0.05,
+        "contact_cost": 5.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -738.5563645346749,
+          "longest_since_purchase": -755.68725,
+          "highest_spend": -354.91624999999993,
+          "highest_risk": -915.5922499999999,
+          "expected_profit": -10.779874999999976
+        }
+      },
+      {
+        "save_rate": 0.05,
+        "contact_cost": 10.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -1738.556364534675,
+          "longest_since_purchase": -1755.68725,
+          "highest_spend": -1354.91625,
+          "highest_risk": -1915.5922500000001,
+          "expected_profit": -1010.779875
+        }
+      },
+      {
+        "save_rate": 0.05,
+        "contact_cost": 20.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -3738.556364534675,
+          "longest_since_purchase": -3755.68725,
+          "highest_spend": -3354.91625,
+          "highest_risk": -3915.5922499999997,
+          "expected_profit": -3010.779875
+        }
+      },
+      {
+        "save_rate": 0.05,
+        "contact_cost": 40.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -7738.556364534675,
+          "longest_since_purchase": -7755.68725,
+          "highest_spend": -7354.91625,
+          "highest_risk": -7915.592250000001,
+          "expected_profit": -7010.779875
+        }
+      },
+      {
+        "save_rate": 0.1,
+        "contact_cost": 2.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": 122.88727093065039,
+          "longest_since_purchase": 88.62550000000002,
+          "highest_spend": 890.1675,
+          "highest_risk": -231.18449999999999,
+          "expected_profit": 1578.44025
+        }
+      },
+      {
+        "save_rate": 0.1,
+        "contact_cost": 5.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -477.1127290693496,
+          "longest_since_purchase": -511.3744999999999,
+          "highest_spend": 290.1675000000001,
+          "highest_risk": -831.1845000000001,
+          "expected_profit": 978.4402500000001
+        }
+      },
+      {
+        "save_rate": 0.1,
+        "contact_cost": 10.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -1477.1127290693498,
+          "longest_since_purchase": -1511.3745,
+          "highest_spend": -709.8324999999999,
+          "highest_risk": -1831.1844999999998,
+          "expected_profit": -21.55974999999995
+        }
+      },
+      {
+        "save_rate": 0.1,
+        "contact_cost": 20.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -3477.11272906935,
+          "longest_since_purchase": -3511.3745,
+          "highest_spend": -2709.8325,
+          "highest_risk": -3831.1845000000003,
+          "expected_profit": -2021.55975
+        }
+      },
+      {
+        "save_rate": 0.1,
+        "contact_cost": 40.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -7477.11272906935,
+          "longest_since_purchase": -7511.3745,
+          "highest_spend": -6709.8325,
+          "highest_risk": -7831.184499999999,
+          "expected_profit": -6021.55975
+        }
+      },
+      {
+        "save_rate": 0.2,
+        "contact_cost": 2.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": 645.7745418613007,
+          "longest_since_purchase": 577.251,
+          "highest_spend": 2180.335,
+          "highest_risk": -62.368999999999986,
+          "expected_profit": 3556.8805
+        }
+      },
+      {
+        "save_rate": 0.2,
+        "contact_cost": 5.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": 45.774541861300804,
+          "longest_since_purchase": -22.748999999999956,
+          "highest_spend": 1580.335,
+          "highest_risk": -662.3689999999999,
+          "expected_profit": 2956.8805
+        }
+      },
+      {
+        "save_rate": 0.2,
+        "contact_cost": 10.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -954.2254581386992,
+          "longest_since_purchase": -1022.7489999999998,
+          "highest_spend": 580.3350000000002,
+          "highest_risk": -1662.3690000000001,
+          "expected_profit": 1956.8805000000002
+        }
+      },
+      {
+        "save_rate": 0.2,
+        "contact_cost": 20.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -2954.2254581386997,
+          "longest_since_purchase": -3022.749,
+          "highest_spend": -1419.6649999999997,
+          "highest_risk": -3662.3689999999997,
+          "expected_profit": -43.1194999999999
+        }
+      },
+      {
+        "save_rate": 0.2,
+        "contact_cost": 40.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -6954.2254581387,
+          "longest_since_purchase": -7022.749,
+          "highest_spend": -5419.665,
+          "highest_risk": -7662.369000000001,
+          "expected_profit": -4043.1195
+        }
+      },
+      {
+        "save_rate": 0.3,
+        "contact_cost": 2.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": 1168.6618127919512,
+          "longest_since_purchase": 1065.8764999999999,
+          "highest_spend": 3470.5025,
+          "highest_risk": 106.4465,
+          "expected_profit": 5535.32075
+        }
+      },
+      {
+        "save_rate": 0.3,
+        "contact_cost": 5.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": 568.6618127919511,
+          "longest_since_purchase": 465.8764999999999,
+          "highest_spend": 2870.5025,
+          "highest_risk": -493.55350000000004,
+          "expected_profit": 4935.32075
+        }
+      },
+      {
+        "save_rate": 0.3,
+        "contact_cost": 10.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -431.3381872080489,
+          "longest_since_purchase": -534.1235000000001,
+          "highest_spend": 1870.5024999999996,
+          "highest_risk": -1493.5535,
+          "expected_profit": 3935.32075
+        }
+      },
+      {
+        "save_rate": 0.3,
+        "contact_cost": 20.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -2431.338187208049,
+          "longest_since_purchase": -2534.1235,
+          "highest_spend": -129.49750000000023,
+          "highest_risk": -3493.5535,
+          "expected_profit": 1935.3207499999999
+        }
+      },
+      {
+        "save_rate": 0.3,
+        "contact_cost": 40.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -6431.338187208048,
+          "longest_since_purchase": -6534.1235,
+          "highest_spend": -4129.4974999999995,
+          "highest_risk": -7493.5535,
+          "expected_profit": -2064.67925
+        }
+      },
+      {
+        "save_rate": 0.4,
+        "contact_cost": 2.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": 1691.5490837226016,
+          "longest_since_purchase": 1554.5020000000002,
+          "highest_spend": 4760.67,
+          "highest_risk": 275.26200000000006,
+          "expected_profit": 7513.761
+        }
+      },
+      {
+        "save_rate": 0.4,
+        "contact_cost": 5.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": 1091.5490837226014,
+          "longest_since_purchase": 954.5020000000001,
+          "highest_spend": 4160.67,
+          "highest_risk": -324.738,
+          "expected_profit": 6913.761
+        }
+      },
+      {
+        "save_rate": 0.4,
+        "contact_cost": 10.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": 91.54908372260161,
+          "longest_since_purchase": -45.49799999999991,
+          "highest_spend": 3160.67,
+          "highest_risk": -1324.7379999999998,
+          "expected_profit": 5913.761
+        }
+      },
+      {
+        "save_rate": 0.4,
+        "contact_cost": 20.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -1908.4509162773984,
+          "longest_since_purchase": -2045.4979999999996,
+          "highest_spend": 1160.6700000000003,
+          "highest_risk": -3324.7380000000003,
+          "expected_profit": 3913.7610000000004
+        }
+      },
+      {
+        "save_rate": 0.4,
+        "contact_cost": 40.0,
+        "best_method": "expected_profit",
+        "profit": {
+          "random": -5908.450916277399,
+          "longest_since_purchase": -6045.498,
+          "highest_spend": -2839.3299999999995,
+          "highest_risk": -7324.737999999999,
+          "expected_profit": -86.2389999999998
+        }
+      }
+    ]
+  },
+  "feature_importance": {
+    "n_orders": 0.42419951124235505,
+    "total_spend": 0.19697729434792932,
+    "spend_change": 0.1454013899076462,
+    "orders_last_90": 0.12205255077914677,
+    "spend_last_90": 0.11040130648259842,
+    "n_cancellations": 0.09468408811924936,
+    "lateness_ratio": 0.0925087336905025,
+    "avg_gap_days": 0.052948993199040846,
+    "n_products": 0.04506701690805629,
+    "avg_order_value": 0.028833381299155983,
+    "units": 0.02831893323809555,
+    "std_gap_days": 0.016060302762826575,
+    "is_uk": 0.014123305747413092,
+    "cancelled_share": 0.011940907908551216,
+    "is_single_order": 0.010651098339908594,
+    "recency_days": 0.005982985815549469,
+    "orders_change": 0.003939659530778688
+  }
+}

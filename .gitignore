@@ -1,0 +1,10 @@
+data/
+.venv/
+HANDOFF.md
+docs/RESUME_LINES.md
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+.claude/

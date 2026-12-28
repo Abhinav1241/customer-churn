@@ -42,8 +42,8 @@ the 200 most likely to leave loses £1,662. The most important lesson of the pro
 | 13 | `src/evaluate.py` | Test results, intervals, business results, app files |
 | 14 | `src/plots.py` | The charts |
 | 15 | `src/wording.py` | Turns feature values into sentences |
-| 16 | `app.py` | The five-page Streamlit app |
-| 16b | `src/field.py`, `src/field.html` | The dot field: Python picks the 200 for each rule, a little JavaScript draws them |
+| 16 | `app.py` | The four-page Streamlit app |
+| 16b | `src/field.py`, `src/field.html` | The 200 circles: Python picks the people for each rule, a little JavaScript draws them |
 | 17 | `tests/test_pipeline.py` | Small hand-made examples that prove the logic |
 | 18 | `src/utils.py`, `conftest.py` | Small helpers |
 

@@ -1,19 +1,17 @@
-# "Airmail": the offers are things you post, so the page borrows the envelope.
-# Colours were built in OKLCH and checked for WCAG contrast on the page colour.
-# Blue (#194CB1): the customers a rule gets right, and anything you can press.
-# Red (#C83122): money wasted.
+# A printed programme. Each page is a flat field of one soft colour (set in app.py),
+# all printed with the same deep green ink. Tomato means money wasted.
 [theme]
 base = "light"
-primaryColor = "#194CB1"
-backgroundColor = "#F4F7FB"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#121E39"
-borderColor = "#D4D9E3"
-linkColor = "#194CB1"
-font = "'Source Sans 3':https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap"
-headingFont = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap"
-baseRadius = "small"
-baseFontSize = 16
+primaryColor = "#163A2B"
+backgroundColor = "#FFFBF6"
+secondaryBackgroundColor = "#FFFBF6"
+textColor = "#163A2B"
+borderColor = "#163A2B"
+linkColor = "#163A2B"
+font = "Karla:https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700;800&display=swap"
+headingFont = "'Young Serif':https://fonts.googleapis.com/css2?family=Young+Serif&display=swap"
+baseFontSize = 17
+baseRadius = "full"
 
 [browser]
 gatherUsageStats = false

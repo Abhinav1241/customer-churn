@@ -56,38 +56,20 @@ returned deduplicated rows in no fixed order. LightGBM is sensitive to row order
 rows and using one thread fixed it. LightGBM's figures moved slightly; the chosen model's ranking
 metrics and the profit figures did not.
 
-## Website redesign
+## Visual design
 
-Made after reading a website creation handbook supplied by the owner.
-
-| Choice | Reason |
-|---|---|
-| One centrepiece: every customer as a dot | One idea and one main visual event. It shows why the rules differ, which bars cannot |
-| Canvas and about 250 lines of HTML, CSS and JavaScript, no 3D library | The simplest technique that works |
-| Two steps: pick a rule, then reveal | The visitor controls the pace, and the discovery means something |
-| Solid dot and ring, not only two colours | Colour is never the only signal |
-| Nothing moves by itself; motion is off with reduced motion | No pause control needed, and no motion sickness |
-| Arrow keys, labels on the dots, a table under every chart | A canvas is invisible to screen readers |
-| A "How it was made" page | Show decisions and problems, not only the result |
-| No "my role" section | Only the owner can say what their role was |
-
-## Second visual redesign
-
-The first redesign kept the old layout. This one replaces it; the data and model are unchanged.
-Before choosing type and colour, the common signs of a machine-made page were checked
-([Anthropic's frontend design skill](https://github.com/anthropics/skills/tree/main/skills/frontend-design),
-[a study of 1,100 pages](https://daily.dev/blog/how-to-make-website-not-look-ai-generated/),
-[Datawrapper on colour blindness](https://www.datawrapper.de/blog/colorblindness-part2)).
+Two earlier redesigns were replaced at the owner's request. The data and model are unchanged.
+References looked at before this one: The Pudding's visual essays, and the Httpster, Siteinspire
+and Minimal Gallery collections.
 
 | Choice | Reason |
 |---|---|
-| Wide layout with one console on the first page | Choice, dots and result are on one laptop screen |
-| "Airmail": blue and red on cool white, a striped envelope edge | Taken from the subject, offers posted to customers |
-| Blue for what a rule gets right, red for money wasted, plus solid and ring | Blue and red stay apart for red-green colour blindness; shape carries it too |
-| Archivo (narrow and heavy for headlines) and Source Sans 3 for text | A catalogue-like headline over a quiet, readable text face. Atkinson Hyperlegible was tried and dropped: its slashed zeros made figures look like code |
-| Palette built in OKLCH, contrast checked | Text colours are all at least 4.5:1 |
-| Removed: dark theme, monospace labels, numbered menu, rows of big numbers, arrows on links | All are common signs of a default, unconsidered design |
-| Squares and bars drawn to scale | The difference in size is the argument |
+| A printed programme: one centred column, mastheads, dotted-leader lists | Reads like something laid out by a person, not a dashboard |
+| One flat colour field per page, one deep green ink on all of them | Each page feels like its own spread; text stays readable |
+| Young Serif for headings, Karla for text | Warm and characterful, and not the usual defaults |
+| 200 circles sized by spend | Shows at a glance why the riskiest customers are not worth a letter |
+| Tomato ring against solid green | Money wasted differs in shape as well as colour |
+| No "How it was made" page | Removed at the owner's request |
 
 ## Differences from the brief
 

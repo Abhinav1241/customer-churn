@@ -11,6 +11,9 @@ very little.
 
 **Live app:** https://customer-churn-200.streamlit.app
 
+On the first page every customer is one dot. Spend your 200 contacts with any of five rules, then
+reveal what really happened.
+
 ![App overview](reports/figures/app_overview.png)
 
 This is a portfolio project on a public dataset. It was not done for the retailer, no campaign
@@ -149,6 +152,7 @@ To run the tests:
 | `sql/` | Cleaning, features and labels |
 | `src/` | Download, cleaning, training, evaluation, targeting |
 | `app.py` | Streamlit app |
+| `src/field.py`, `src/field.html` | The interactive dot field on the first page |
 | `notebooks/01_exploration.ipynb` | Data exploration and the 90-day check |
 | `reports/metrics.json` | Every number quoted in the docs |
 | `docs/STUDY_GUIDE.md` | The whole project explained from the basics |

@@ -1,13 +1,15 @@
-"""Fast checks on tiny hand-made data. No download or training needed."""
+"""Fast checks, mostly on tiny hand-made data. No download or training needed."""
 
+import json
 from datetime import date
 
 import duckdb
 import pandas as pd
 import pytest
 
-from src.config import CHURN_DAYS
+from src.config import APP_DATA_DIR, CHURN_DAYS
 from src.features import features_for_cutoff, labels_for_cutoff
+from src.field import field_data
 from src.targeting import expected_profit, method_profits, realised_profit
 
 CUTOFF = date(2011, 1, 1)
@@ -114,3 +116,15 @@ def test_method_comparison_by_hand():
     assert profits["highest_spend"] == pytest.approx(-10.0)        # customer 3 stayed
     assert profits["expected_profit"] == pytest.approx(40.0)       # customer 2
     assert profits["random"] == pytest.approx((-5 + 40 - 10) / 3, abs=1.5)
+
+
+def test_dot_field_agrees_with_the_pipeline():
+    """The picture on the Overview page must show the same numbers as metrics.json."""
+    customers = pd.read_parquet(APP_DATA_DIR / "customers.parquet")
+    business = json.loads((APP_DATA_DIR / "metrics.json").read_text(encoding="utf-8"))["business"]
+    data = field_data(customers)
+    for key, method in data["methods"].items():
+        assert len(method["ids"]) == len(set(method["ids"])) == 200
+        assert method["profit"] == pytest.approx(business["simulated_profit"][key], abs=0.01)
+        if key != "random":
+            assert method["left"] == business["selection"][key]["churners_contacted"]

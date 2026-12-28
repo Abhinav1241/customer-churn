@@ -1,10 +1,13 @@
+# Palette: warm paper, near-black ink, one teal accent (#0B6B62).
+# Amber (#9A4D08) has a single job elsewhere: money wasted.
 [theme]
 base = "light"
-primaryColor = "#0F766E"
-backgroundColor = "#FAFAF9"
-secondaryBackgroundColor = "#F0F2F1"
-textColor = "#1C1917"
+primaryColor = "#0B6B62"
+backgroundColor = "#FAF8F4"
+secondaryBackgroundColor = "#F1EDE5"
+textColor = "#1B1A17"
 font = "sans-serif"
+headingFont = "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
 baseRadius = "medium"
 
 [browser]

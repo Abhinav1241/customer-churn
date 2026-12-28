@@ -56,6 +56,21 @@ returned deduplicated rows in no fixed order. LightGBM is sensitive to row order
 rows and using one thread fixed it. LightGBM's figures moved slightly; the chosen model's ranking
 metrics and the profit figures did not.
 
+## Website redesign
+
+Made after reading a website creation handbook supplied by the owner.
+
+| Choice | Reason |
+|---|---|
+| One centrepiece: every customer as a dot | One idea and one main visual event. It shows why the rules differ, which bars cannot |
+| Canvas and about 250 lines of HTML, CSS and JavaScript, no 3D library | The simplest technique that works |
+| Two steps: pick a rule, then reveal | The visitor controls the pace, and the discovery means something |
+| Solid dot and ring, not only two colours | Colour is never the only signal |
+| Nothing moves by itself; motion is off with reduced motion | No pause control needed, and no motion sickness |
+| Arrow keys, labels on the dots, a table under every chart | A canvas is invisible to screen readers |
+| A "How it was made" page | Show decisions and problems, not only the result |
+| No "my role" section | Only the owner can say what their role was |
+
 ## Differences from the brief
 
 - The app was later deployed to Streamlit Community Cloud (Python 3.11) at the owner's request:

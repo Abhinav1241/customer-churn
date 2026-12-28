@@ -27,26 +27,45 @@ st.set_page_config(page_title="Which 200 customers?", layout="centered")
 
 st.markdown("""
 <style>
-.block-container {max-width: 900px; padding-top: 4rem;}
+.block-container {max-width: 900px; padding-top: 3.6rem;}
+/* menu: plain words, the current one in a solid pill. No boxes, no lines. */
+.st-key-topnav {gap: 0.25rem; margin: 0 0 1.6rem -0.9rem;}
+.st-key-topnav > div {flex: 0 0 auto !important; width: auto !important;}
+.st-key-topnav a {min-height: 44px; padding: 0.3rem 0.95rem; border-radius: 999px;
+                  background: transparent; transition: background-color .15s ease-out;}
+.st-key-topnav a p {color: #5C574F; font-weight: 500;}
+.st-key-topnav a:hover {background: #EFEAE0;}
+.st-key-topnav .st-key-here a {background: #1B1A17;}
+.st-key-topnav .st-key-here a p {color: #FAF8F4; font-weight: 600;}
+@media (max-width: 640px) {
+  .st-key-topnav {margin-left: 0; display: grid !important; grid-template-columns: 1fr 1fr;
+                  grid-auto-rows: 44px; gap: 0.45rem !important;}
+  .st-key-topnav > div, .st-key-topnav a {height: 44px !important; align-items: center;}
+  .st-key-topnav div, .st-key-topnav a {width: 100% !important; justify-content: center;}
+  .st-key-topnav a {background: #EFEAE0;}
+}
 h1 {font-size: clamp(1.9rem, 5vw, 2.7rem) !important; line-height: 1.12 !important;
     letter-spacing: -0.015em; font-weight: 600 !important;}
 h2, h3 {letter-spacing: -0.005em; font-weight: 600 !important; margin-top: 1rem;}
 .lead {font-size: 1.12rem; color: #44403C; max-width: 40rem;}
 .cards {display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
         gap: 0.6rem; margin: 0.5rem 0 1.25rem;}
-.card {background: #fff; border: 1px solid #DED8CD; border-radius: 10px; padding: 0.75rem 0.9rem;}
+.cards {column-gap: 2rem;}
+.card {padding: 0.4rem 0;}
 .card .value {font: 600 1.65rem/1.2 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
               font-variant-numeric: tabular-nums;}
 .card .label {font-size: 0.82rem; color: #5C574F;}
-.result {border-left: 4px solid #0B6B62; padding: 0.2rem 0 0.2rem 1rem; font-size: 1.15rem;
-         margin: 0.5rem 0 1.4rem;}
-.footer {border-top: 1px solid #DED8CD; margin-top: 2rem; padding-top: 0.8rem;
-         font-size: 0.82rem; color: #5C574F;}
-.stButton button, .stDownloadButton button {min-height: 44px;}
+.result {font-size: 1.15rem; margin: 0.5rem 0 1.4rem;}
+.footer {margin-top: 3.5rem; font-size: 0.82rem; color: #5C574F;}
+.stButton button, .stDownloadButton button {min-height: 44px; border: 0; border-radius: 999px;
+                                            background: #EFEAE0;}
+.stButton button:hover, .stDownloadButton button:hover {background: #E5DED0; color: #1B1A17;}
 [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {color: #5C574F !important;
                                                                   opacity: 1 !important;}
-[data-testid="stPageLink"] a {min-height: 44px; border: 1px solid #DED8CD; border-radius: 10px;
-                              background: #fff; padding: 0.4rem 0.9rem;}
+[class*="st-key-onward"] {margin-top: 1.4rem;}
+[class*="st-key-onward"] a {min-height: 46px; border-radius: 999px; background: #EFEAE0;
+                            padding: 0.4rem 1.3rem;}
+[class*="st-key-onward"] a p {font-weight: 600;}
 a:focus-visible, button:focus-visible {outline: 3px solid #0B6B62 !important; outline-offset: 2px;}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {animation: none !important; transition: none !important;}
@@ -116,7 +135,8 @@ def data_table(label: str, table: pd.DataFrame) -> None:
 
 def next_step(page: str, label: str) -> None:
     """One obvious way onward at the end of each page."""
-    st.page_link(PAGES[page], label=f"Next: {label}  →")
+    with st.container(key=f"onward_{page}"):
+        st.page_link(PAGES[page], label=label[0].upper() + label[1:], width="content")
 
 
 def footer() -> None:
@@ -125,8 +145,8 @@ def footer() -> None:
         'Learning Repository. <a href="https://doi.org/10.24432/C5CG6D">'
         'doi.org/10.24432/C5CG6D</a>. Licensed under CC BY 4.0. A portfolio project, not work '
         'done for the retailer. All profit figures are simulated.<br>Project by Abhinav Awasthi. '
-        f'<a href="{REPO}">Code on GitHub</a> · '
-        '<a href="https://github.com/Abhinav1241">Get in touch through GitHub</a></div>',
+        f'<a href="{REPO}">Code on GitHub</a>. '
+        '<a href="https://github.com/Abhinav1241">Get in touch through GitHub</a>.</div>',
         unsafe_allow_html=True)
 
 
@@ -251,8 +271,8 @@ def customer_view() -> None:
     customer_id = st.selectbox("Customer ID (listed by expected profit, best first)", ids,
                                key="customer")
     previous, following = st.columns(2)
-    previous.button("← Higher ranked", on_click=move, args=(-1,), width="stretch")
-    following.button("Lower ranked →", on_click=move, args=(1,), width="stretch")
+    previous.button("Higher ranked", on_click=move, args=(-1,), width="stretch")
+    following.button("Lower ranked", on_click=move, args=(1,), width="stretch")
     position = ids.index(customer_id)
     row = ranked.iloc[position]
 
@@ -383,4 +403,10 @@ PAGES = {
     "customer": st.Page(customer_view, title="Customer view", url_path="customer-view"),
     "quality": st.Page(how_good, title="How good is it", url_path="how-good-is-it"),
 }
-st.navigation(list(PAGES.values()), position="top").run()
+current = st.navigation(list(PAGES.values()), position="hidden")
+with st.container(key="topnav", horizontal=True):
+    for number, page in enumerate(PAGES.values()):
+        with st.container(key="here" if page.url_path == current.url_path else f"page{number}",
+                          width="content"):
+            st.page_link(page, width="content")
+current.run()

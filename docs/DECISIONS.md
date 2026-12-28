@@ -68,6 +68,7 @@ Made after reading a website creation handbook supplied by the owner.
 | Solid dot and ring, not only two colours | Colour is never the only signal |
 | Nothing moves by itself; motion is off with reduced motion | No pause control needed, and no motion sickness |
 | Arrow keys, labels on the dots, a table under every chart | A canvas is invisible to screen readers |
+| Own menu of plain words with a solid pill; no boxed cards, accent bars, step numbers or arrows | Quieter, and fewer of the patterns that make a page look templated |
 | No "How it was made" page | Tried, then removed at the owner's request |
 | No "my role" section | Only the owner can say what their role was |
 

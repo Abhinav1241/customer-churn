@@ -1,14 +1,19 @@
-# Palette: warm paper, near-black ink, one teal accent (#0B6B62).
-# Amber (#9A4D08) has a single job elsewhere: money wasted.
+# "Airmail": the offers are things you post, so the page borrows the envelope.
+# Colours were built in OKLCH and checked for WCAG contrast on the page colour.
+# Blue (#194CB1): the customers a rule gets right, and anything you can press.
+# Red (#C83122): money wasted.
 [theme]
 base = "light"
-primaryColor = "#0B6B62"
-backgroundColor = "#FAF8F4"
-secondaryBackgroundColor = "#F1EDE5"
-textColor = "#1B1A17"
-font = "sans-serif"
-headingFont = "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
-baseRadius = "medium"
+primaryColor = "#194CB1"
+backgroundColor = "#F4F7FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#121E39"
+borderColor = "#D4D9E3"
+linkColor = "#194CB1"
+font = "'Source Sans 3':https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap"
+headingFont = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap"
+baseRadius = "small"
+baseFontSize = 16
 
 [browser]
 gatherUsageStats = false

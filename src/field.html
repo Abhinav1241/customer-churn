@@ -4,86 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Customer field</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --paper:#FAF8F4; --card:#FFFFFF; --ink:#1B1A17; --muted:#5C574F; --line:#DED8CD;
-          --accent:#0B6B62; --waste:#9A4D08; --rest:#C9C2B6; }
+  :root { --bg:#FFFFFF; --panel:#F4F7FB; --raised:#E8EDF6; --line:#D4D9E3; --ink:#121E39;
+          --muted:#515B6F; --accent:#194CB1; --on-accent:#FFFFFF; --waste:#C83122; --rest:#BDC4D3;
+          --fig:"Archivo",system-ui,sans-serif; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink);
-         font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  .step { display:flex; gap:.6rem; align-items:baseline; margin:.2rem 0 .5rem; font-weight:650; }
-  .step b { color:var(--accent); font-variant-numeric:tabular-nums; }
-  .rules { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.7rem; }
-  button { font:inherit; min-height:44px; padding:.45rem .85rem; border-radius:999px; cursor:pointer;
-           border:1px solid var(--line); background:var(--card); color:var(--ink);
-           transition:background-color .15s ease-out, transform .1s ease-out; }
-  button:hover { border-color:var(--ink); }
-  button:active { transform:scale(.98); }
-  button[aria-checked="true"] { background:var(--ink); border-color:var(--ink); color:#fff; }
-  button:focus-visible, canvas:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
-  button.go { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:650; }
-  button.go:disabled { background:var(--card); color:var(--muted); border-color:var(--line);
-                       cursor:not-allowed; transform:none; }
-  .stage { position:relative; background:var(--card); border:1px solid var(--line);
-           border-radius:12px; overflow:hidden; }
-  canvas { display:block; width:100%; height:440px; touch-action:pan-y; }
-  .tip { position:absolute; pointer-events:none; background:var(--ink); color:#fff; border-radius:8px;
-         padding:.5rem .65rem; font-size:13px; line-height:1.35; max-width:220px; display:none; }
-  .legend { display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; font-size:13px; color:var(--muted);
-            margin:.5rem 0 0; padding:0; list-style:none; }
+  body { margin:0; background:var(--panel); color:var(--ink);
+         font:15px/1.45 "Source Sans 3",system-ui,sans-serif; }
+  .console { display:grid; grid-template-columns:360px minmax(0,1fr);
+             grid-template-areas:"top top" "pick stage" "act stage"; grid-template-rows:7px auto 1fr;
+             border:1px solid var(--line); border-radius:4px; overflow:hidden; background:var(--bg); }
+  .console::before { content:""; grid-area:top; height:7px; background:repeating-linear-gradient(-45deg,
+             var(--waste) 0 14px, #fff 14px 22px, var(--accent) 22px 36px, #fff 36px 44px); }
+  .pick { grid-area:pick; border-right:1px solid var(--line); }
+  .act { grid-area:act; border-right:1px solid var(--line); padding:0 1.1rem .7rem; }
+  .stage { grid-area:stage; position:relative; min-height:540px; background:var(--bg);
+           display:flex; flex-direction:column; }
+  .prompt { margin:0; padding:.7rem 1.1rem .55rem; font-weight:600; }
+  .rules { border-top:1px solid var(--line); }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  .rule { display:grid; grid-template-columns:1fr auto; gap:0 .5rem; width:100%;
+          min-height:44px; align-items:center; text-align:left; padding:.3rem 1.1rem;
+          background:transparent; border:0; border-bottom:1px solid var(--line);
+          transition:background-color .15s ease-out; }
+  .rule:hover { background:var(--raised); }
+  .rule .name { font-weight:500; }
+  .rule .sum { font:600 15px var(--fig); font-variant-numeric:tabular-nums; }
+  .rule .bar { grid-column:1 / -1; position:relative; height:3px; margin-top:.2rem; }
+  .rule .bar i { position:absolute; top:0; bottom:0; background:var(--muted); }
+  .rule .bar u { position:absolute; top:-3px; bottom:-3px; width:1px; background:var(--ink); }
+  .rule[aria-checked="true"] { background:var(--ink); color:#fff; }
+  .rule[aria-checked="true"] .bar i { background:var(--bg); }
+  .rule[aria-checked="true"] .bar u { background:var(--bg); }
+  button:focus-visible, canvas:focus-visible { outline:3px solid var(--accent); outline-offset:-3px; }
+  .go { width:100%; min-height:52px; margin-top:1.1rem; border:1px solid var(--accent);
+        border-radius:4px; background:var(--accent); color:var(--on-accent); font-weight:700;
+        transition:transform .1s ease-out; }
+  .go:active { transform:scale(.98); }
+  .go:disabled { background:transparent; color:var(--muted); border-color:var(--line);
+                 cursor:not-allowed; transform:none; }
+  .label { font-size:13px; color:var(--muted); }
+  #profit { display:block; margin:.7rem 0 0; font:800 3rem/1 var(--fig); font-stretch:72%;
+            font-variant-numeric:tabular-nums; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; margin:.5rem 0; border-top:1px solid var(--line);
+          border-bottom:1px solid var(--line); }
+  .pair div { padding:.3rem 0; line-height:1.25; }
+  .pair div + div { border-left:1px solid var(--line); padding-left:.8rem; }
+  .pair strong { display:block; font:700 1.4rem var(--fig); }
+  .why { margin:0; font-size:.93rem; line-height:1.4; }
+  .note { font-size:12px; color:var(--muted); margin:.45rem 0 0; line-height:1.35; }
+  .plot { position:relative; flex:1; min-height:470px; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:pan-y; }
+  .tip { position:absolute; pointer-events:none; background:var(--ink); color:var(--bg);
+         border-radius:4px; padding:.5rem .65rem; font-size:13px; line-height:1.4; max-width:230px;
+         display:none; }
+  .foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem 1rem;
+          padding:.7rem 1rem; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
+  .legend { display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; margin:0; padding:0; list-style:none; }
   .legend i { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:.4rem;
               vertical-align:-1px; }
-  .score { display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; margin:.8rem 0; }
-  .score div { background:var(--card); border:1px solid var(--line); border-radius:10px;
-               padding:.6rem .75rem; }
-  .score strong { display:block; font:600 1.7rem/1.15 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-                  font-variant-numeric:tabular-nums; }
-  .score span { font-size:13px; color:var(--muted); }
-  .ledger { margin:.4rem 0 0; padding:0; list-style:none; }
-  .ledger li { display:grid; grid-template-columns:minmax(110px,30%) 1fr 5.2rem; gap:.6rem;
-               align-items:center; padding:.22rem 0; font-size:14px; }
-  .track { position:relative; height:14px; }
-  .track i { position:absolute; top:0; bottom:0; border-radius:3px; background:var(--rest); }
-  .track u { position:absolute; top:-3px; bottom:-3px; width:1px; background:var(--ink); }
-  .ledger .on { font-weight:700; }
-  .ledger .on .track i { background:var(--accent); }
-  .ledger .on.lose .track i { background:var(--waste); }
-  .ledger output { text-align:right; font-variant-numeric:tabular-nums; }
-  .why { margin:.8rem 0 0; font-size:1.08rem; border-left:4px solid var(--accent); padding-left:.8rem; }
-  .why.lose { border-color:var(--waste); }
-  #result:focus { outline:none; }
-  .note { font-size:13px; color:var(--muted); margin:.5rem 0 0; }
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  #result:focus { outline:none; }
   [hidden] { display:none !important; }
-  @media (max-width:520px) {
-    canvas { height:380px; }
-    .score strong { font-size:1.25rem; }
-    .rules button { flex:1 1 45%; }
+  @media (max-width:860px) {
+    .console { grid-template-columns:minmax(0,1fr); grid-template-rows:7px auto auto auto;
+               grid-template-areas:"top" "pick" "stage" "act"; }
+    .pick, .act { border-right:0; }
+    .stage { min-height:0; }
+    .plot { min-height:0; height:380px; flex:none; }
   }
-  @media (prefers-reduced-motion:reduce) { button { transition:none; } button:active { transform:none; } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; }
+                                           .go:active { transform:none; } }
 </style>
 </head>
 <body>
-<div class="step"><b>1</b><span id="s1">Spend your 200 contacts. Pick a rule for choosing who gets one.</span></div>
-<div class="rules" role="radiogroup" aria-labelledby="s1" id="rules"></div>
-
-<div class="stage">
-  <canvas id="c" tabindex="0" role="img"></canvas>
-  <div class="tip" id="tip"></div>
-</div>
-<ul class="legend" id="legend"></ul>
-
-<div class="step" style="margin-top:1rem"><b>2</b><span>See what really happened in the next 90 days.</span></div>
-<button class="go" id="reveal" disabled>Pick a rule first</button>
-
-<div id="result" hidden tabindex="-1">
-  <p class="why" id="why"></p>
-  <div class="score">
-    <div><strong id="left"></strong><span>of the 200 were about to leave</span></div>
-    <div><strong id="wasted"></strong><span>came back anyway: offer not needed</span></div>
-    <div><strong id="profit"></strong><span>simulated profit</span></div>
+<div class="console">
+  <div class="pick">
+    <p class="prompt" id="s1">You have 200 offers. Who gets them?</p>
+    <div class="rules" role="radiogroup" aria-labelledby="s1" id="rules"></div>
   </div>
-  <ul class="ledger" id="ledger" aria-label="Simulated profit of all five rules"></ul>
-  <p class="note" id="note"></p>
+
+  <div class="stage">
+    <div class="plot">
+      <canvas id="c" tabindex="0" role="img"></canvas>
+      <div class="tip" id="tip"></div>
+    </div>
+    <div class="foot">
+      <ul class="legend" id="legend"></ul>
+      <span>Hover or tap a dot. Arrow keys step through the 200.</span>
+    </div>
+  </div>
+
+  <div class="act">
+    <button class="go" id="reveal" disabled>Pick a rule first</button>
+    <div id="result" hidden tabindex="-1">
+      <strong id="profit"></strong>
+      <span class="label">simulated profit from this rule</span>
+      <div class="pair">
+        <div><strong id="left"></strong><span class="label">of the 200 were about to leave</span></div>
+        <div><strong id="wasted"></strong><span class="label">came back anyway</span></div>
+      </div>
+      <p class="why" id="why"></p>
+      <p class="note" id="note"></p>
+    </div>
+  </div>
 </div>
 <p class="sr" aria-live="polite" id="say"></p>
 
@@ -98,10 +123,10 @@ const colour = { ink: css('--ink'), muted: css('--muted'), line: css('--line'),
                  accent: css('--accent'), waste: css('--waste'), rest: css('--rest') };
 
 let rule = null, revealed = false, chosen = new Map(), previous = new Map(), t = 1,
-    started = 0, cursor = -1, pts = [], W = 0, H = 0;
+    sweep = 1, started = 0, cursor = -1, pts = [], W = 0, H = 0;
 
 // ---- layout: x = churn risk, y = value on a log scale ----
-const pad = { l: 46, r: 14, t: 16, b: 42 };
+const pad = { l: 52, r: 18, t: 20, b: 48 };
 const yMin = Math.log10(5), yMax = Math.log10(D.cap * 1.15);
 const xMax = Math.ceil(Math.max(...D.p) * 10) / 10;
 const X = p => pad.l + p / xMax * (W - pad.l - pad.r);
@@ -119,87 +144,101 @@ function layout() {
 }
 
 function dot(i, set, strength) {
-  const [x, y] = pts[i];
   if (!set.has(i)) return;
+  const [x, y] = pts[i], r = W < 500 ? 3.4 : 4.6;
+  // the reveal sweeps from left to right, once
+  const open = revealed && x <= pad.l + sweep * (W - pad.l);
   ctx.globalAlpha = strength;
-  if (revealed && !D.c[i]) {                 // came back anyway: hollow ring
+  if (open && !D.c[i]) {                     // came back anyway: hollow ring
     ctx.strokeStyle = colour.waste; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.arc(x, y, 3.8, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
   } else {                                   // chosen, or chosen and about to leave: solid
-    ctx.fillStyle = revealed ? colour.accent : colour.ink;
-    ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill();
+    ctx.fillStyle = open ? colour.accent : colour.ink;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
   }
   ctx.globalAlpha = 1;
 }
 
 function draw() {
   ctx.clearRect(0, 0, W, H);
-  ctx.font = '12px system-ui, sans-serif'; ctx.lineWidth = 1;
+  ctx.font = '13px "Source Sans 3", sans-serif'; ctx.lineWidth = 1;
   ctx.strokeStyle = colour.line; ctx.fillStyle = colour.muted;
   ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
   for (const v of [10, 100, 1000, 5000]) {
     ctx.beginPath(); ctx.moveTo(pad.l, Y(v)); ctx.lineTo(W - pad.r, Y(v)); ctx.stroke();
-    ctx.fillText(v >= 1000 ? '£' + v / 1000 + 'k' : '£' + v, pad.l - 6, Y(v));
+    ctx.fillText(v >= 1000 ? '£' + v / 1000 + 'k' : '£' + v, pad.l - 8, Y(v));
   }
   ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-  for (let p = 0; p <= xMax + .001; p += .2) ctx.fillText(Math.round(p * 100) + '%', X(p), H - pad.b + 7);
-  ctx.fillText('Predicted chance of leaving  →', pad.l + (W - pad.l - pad.r) / 2, H - 18);
-  ctx.save(); ctx.translate(10, (H - pad.b) / 2); ctx.rotate(-Math.PI / 2);
-  ctx.fillText('Spend per 90 days  →', 0, -6); ctx.restore();
+  for (let p = 0; p <= xMax + .001; p += .2) ctx.fillText(Math.round(p * 100) + '%', X(p), H - pad.b + 8);
+  ctx.fillText('Predicted chance of leaving', pad.l + (W - pad.l - pad.r) / 2, H - 19);
+  ctx.save(); ctx.translate(11, (H - pad.b) / 2); ctx.rotate(-Math.PI / 2);
+  ctx.fillText('Spend per 90 days', 0, -6); ctx.restore();
 
   ctx.fillStyle = colour.rest;
-  for (const [x, y] of pts) { ctx.beginPath(); ctx.arc(x, y, 1.7, 0, 7); ctx.fill(); }
+  for (const [x, y] of pts) { ctx.beginPath(); ctx.arc(x, y, W < 500 ? 1.5 : 2, 0, 7); ctx.fill(); }
   for (const i of previous.keys()) if (!chosen.has(i)) dot(i, previous, 1 - t);
   for (const i of chosen.keys()) dot(i, chosen, previous.has(i) ? 1 : t);
 
   if (cursor >= 0) {
     const [x, y] = pts[cursor];
     ctx.strokeStyle = colour.ink; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, 10, 0, 7); ctx.stroke();
   }
 }
 
-// one change at a time, eased out, then it holds
-function animate(now) {
-  t = Math.min(1, (now - started) / 450);
-  t = 1 - Math.pow(1 - t, 3);
-  draw();
-  if (now - started < 450) requestAnimationFrame(animate);
+// one thing moves at a time, eased out, then it holds
+function run(ms, step) {
+  if (calm) { step(1); return draw(); }
+  const from = started = performance.now();
+  step(0);
+  const frame = now => {
+    if (from !== started) return;
+    const k = Math.min(1, (now - from) / ms);
+    step(1 - Math.pow(1 - k, 3)); draw();
+    if (k < 1) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
 }
 
 function legend() {
   const item = (style, text) => `<li><i style="${style}"></i>${text}</li>`;
   $('legend').innerHTML = revealed
-    ? item(`background:${colour.accent}`, 'Contacted and about to leave (solid)')
-      + item(`border:2px solid ${colour.waste}`, 'Contacted but came back anyway (ring)')
+    ? item(`background:${colour.accent}`, 'Contacted, about to leave')
+      + item(`border:2px solid ${colour.waste}`, 'Contacted, came back anyway')
       + item(`background:${colour.rest}`, 'Not contacted')
     : item(`background:${colour.ink}`, 'Gets an offer')
-      + item(`background:${colour.rest}`, 'One dot is one of ' + D.p.length.toLocaleString('en-GB') + ' customers');
+      + item(`background:${colour.rest}`, D.p.length.toLocaleString('en-GB') + ' customers, one dot each');
+}
+
+// after the reveal every rule carries its own result
+function compare() {
+  const all = Object.values(D.methods).map(x => x.profit);
+  const low = Math.min(0, ...all), span = Math.max(0, ...all) - low;
+  const at = v => (v - low) / span * 100;
+  for (const b of $('rules').children) {
+    const x = D.methods[b.dataset.key];
+    b.querySelector('.sum').textContent = money(x.profit);
+    b.querySelector('.bar').innerHTML =
+      `<i style="left:${at(Math.min(0, x.profit))}%;width:${Math.abs(x.profit) / span * 100}%"></i>`
+      + `<u style="left:${at(0)}%"></u>`;
+    b.querySelector('.bar').hidden = false;
+  }
 }
 
 function score() {
   if (!revealed || !rule) return;
   const m = D.methods[rule];
-  $('why').textContent = m.why; $('why').classList.toggle('lose', m.profit < 0);
+  $('why').textContent = m.why;
   $('left').textContent = m.left; $('wasted').textContent = D.budget - m.left;
   $('profit').textContent = money(m.profit);
   $('profit').style.color = m.profit < 0 ? colour.waste : colour.accent;
-  const all = Object.values(D.methods).map(x => x.profit);
-  const low = Math.min(0, ...all), span = Math.max(0, ...all) - low;
-  const at = v => (v - low) / span * 100;
-  $('ledger').innerHTML = D.order.map(key => {
-    const x = D.methods[key], on = key === rule;
-    return `<li class="${on ? 'on' : ''} ${x.profit < 0 ? 'lose' : ''}"><span>${x.name}</span>
-      <span class="track" aria-hidden="true"><i style="left:${at(Math.min(0, x.profit))}%;width:${Math.abs(x.profit) / span * 100}%"></i>
-      <u style="left:${at(0)}%"></u></span><output>${money(x.profit)}</output></li>`;
-  }).join('');
   $('note').textContent = (rule === 'random'
       ? 'Random: the dots show one example draw. The figures are the average of 2,000 draws. ' : '')
     + D.assumptions;
 }
 
 function pick(key) {
-  previous = chosen; rule = key; cursor = -1; $('tip').style.display = 'none';
+  previous = chosen; rule = key; cursor = -1; $('tip').style.display = 'none'; sweep = 1;
   chosen = new Map(D.methods[key].ids.map((i, n) => [i, n]));
   for (const b of $('rules').children) {
     const on = b.dataset.key === key;
@@ -208,8 +247,7 @@ function pick(key) {
   const go = $('reveal');
   if (!revealed) { go.disabled = false; go.textContent = 'Show what happened'; }
   score(); announce();
-  started = performance.now(); t = calm ? 1 : 0;
-  calm ? draw() : requestAnimationFrame(animate);
+  run(350, k => t = k);
 }
 
 function announce() {
@@ -221,7 +259,10 @@ function announce() {
 
 D.order.forEach((key, n) => {
   const b = document.createElement('button');
-  b.textContent = D.methods[key].name; b.dataset.key = key;
+  b.className = 'rule'; b.type = 'button';
+  b.innerHTML = `<span class="name">${D.methods[key].name}</span><span class="sum"></span>`
+    + `<span class="bar" aria-hidden="true" hidden></span>`;
+  b.dataset.key = key;
   b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
   b.tabIndex = n === 0 ? 0 : -1;
   b.onclick = () => pick(key);
@@ -237,7 +278,8 @@ D.order.forEach((key, n) => {
 
 $('reveal').onclick = () => {
   revealed = true; $('result').hidden = false; $('reveal').hidden = true;
-  previous = chosen; t = 1; legend(); score(); announce(); draw();
+  previous = chosen; t = 1; legend(); compare(); score(); announce();
+  run(900, k => sweep = k);
   $('result').focus({ preventScroll: true });   // the button is gone, keep keyboard users here
 };
 
@@ -247,11 +289,11 @@ function label(i) {
   const tip = $('tip');
   if (i < 0) { tip.style.display = 'none'; return; }
   const [x, y] = pts[i];
-  const text = `Customer ${D.id[i]}<br>${Math.round(D.p[i] * 100)}% chance of leaving<br>`
+  tip.innerHTML = `Customer ${D.id[i]}<br>${Math.round(D.p[i] * 100)}% chance of leaving<br>`
     + `${money(D.v[i])} per 90 days` + (chosen.has(i) ? `<br>Rank ${chosen.get(i) + 1} of 200` : '')
     + (revealed ? `<br><b>${D.c[i] ? 'Did not come back' : 'Bought again'}</b>` : '');
-  tip.innerHTML = text; tip.style.display = 'block';
-  tip.style.left = Math.max(4, Math.min(W - tip.offsetWidth - 4, x + 12)) + 'px';
+  tip.style.display = 'block';
+  tip.style.left = Math.max(4, Math.min(W - tip.offsetWidth - 4, x + 14)) + 'px';
   tip.style.top = Math.max(4, y - tip.offsetHeight - 10) + 'px';
 }
 function nearest(e) {
@@ -283,6 +325,7 @@ canvas.setAttribute('aria-label', `Scatter of ${D.p.length} customers: predicted
   + 'The same results are in the table below this chart.');
 legend();
 new ResizeObserver(layout).observe(canvas);
+document.fonts.ready.then(() => draw());
 </script>
 </body>
 </html>

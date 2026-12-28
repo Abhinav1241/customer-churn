@@ -71,6 +71,24 @@ Made after reading a website creation handbook supplied by the owner.
 | A "How it was made" page | Show decisions and problems, not only the result |
 | No "my role" section | Only the owner can say what their role was |
 
+## Second visual redesign
+
+The first redesign kept the old layout. This one replaces it; the data and model are unchanged.
+Before choosing type and colour, the common signs of a machine-made page were checked
+([Anthropic's frontend design skill](https://github.com/anthropics/skills/tree/main/skills/frontend-design),
+[a study of 1,100 pages](https://daily.dev/blog/how-to-make-website-not-look-ai-generated/),
+[Datawrapper on colour blindness](https://www.datawrapper.de/blog/colorblindness-part2)).
+
+| Choice | Reason |
+|---|---|
+| Wide layout with one console on the first page | Choice, dots and result are on one laptop screen |
+| "Airmail": blue and red on cool white, a striped envelope edge | Taken from the subject, offers posted to customers |
+| Blue for what a rule gets right, red for money wasted, plus solid and ring | Blue and red stay apart for red-green colour blindness; shape carries it too |
+| Archivo (narrow and heavy for headlines) and Source Sans 3 for text | A catalogue-like headline over a quiet, readable text face. Atkinson Hyperlegible was tried and dropped: its slashed zeros made figures look like code |
+| Palette built in OKLCH, contrast checked | Text colours are all at least 4.5:1 |
+| Removed: dark theme, monospace labels, numbered menu, rows of big numbers, arrows on links | All are common signs of a default, unconsidered design |
+| Squares and bars drawn to scale | The difference in size is the argument |
+
 ## Differences from the brief
 
 - The app was later deployed to Streamlit Community Cloud (Python 3.11) at the owner's request:

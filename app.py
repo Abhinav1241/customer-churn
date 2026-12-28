@@ -242,7 +242,7 @@ def customer_view() -> None:
 def how_good() -> None:
     st.title("How good is it?")
     st.write(
-        f"Tested once on {test['customers']:,} customers at {TEST_CUTOFF:%d %B %Y}, a date no "
+        f"Tested on {test['customers']:,} customers at {TEST_CUTOFF:%d %B %Y}, a date no "
         f"model was fitted or chosen on. {test['churn_rate']:.0%} of them churned.")
 
     rows = []

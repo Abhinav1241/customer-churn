@@ -9,6 +9,8 @@ test period (95% interval £853 to £3,300). The next best method, highest spend
 Contacting the 200 most likely to churn **loses** £1,662, because most of them are worth
 very little.
 
+**Live app:** https://customer-churn-200.streamlit.app
+
 ![App overview](reports/figures/app_overview.png)
 
 This is a portfolio project on a public dataset. It was not done for the retailer, no campaign

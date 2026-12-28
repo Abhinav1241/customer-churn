@@ -58,6 +58,8 @@ metrics and the profit figures did not.
 
 ## Differences from the brief
 
+- The app was later deployed to Streamlit Community Cloud (Python 3.11) at the owner's request:
+  https://customer-churn-200.streamlit.app
 - Extra files: `src/config.py`, `src/utils.py`, `src/explain.py`, `src/plots.py`,
   `src/wording.py` and `conftest.py`, to keep each file short.
 - Commits were made at the end in logical groups, not as each milestone was reached. Their
